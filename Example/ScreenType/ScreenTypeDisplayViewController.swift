@@ -32,7 +32,7 @@ class ScreenTypeDisplayViewController: UIViewController {
         }
 
         if UIScreen.current >= .iPad10_5 {
-            print("Screen type is either iPad 10.5 or iPad 12.9")
+            print("Screen type is iPad 10.5 or larger")
         }
 
         let isIPhone4Or5 = UIScreen.current == .iPhone3_5 || UIScreen.current == .iPhone4_0
@@ -41,7 +41,7 @@ class ScreenTypeDisplayViewController: UIViewController {
 
         let isIPhone6OrLater = UIScreen.current >= .iPhone4_7 && UIScreen.current < .iPad9_7
         if isIPhone6OrLater {
-            print("Screen type is iPhone 6/7/8, 6/7/8 Plus, or X")
+            print("Screen type is iPhone 6 or later")
         }
 
     }
@@ -62,20 +62,42 @@ class ScreenTypeDisplayViewController: UIViewController {
                 return "iPhone 4.0 inch"
             case .iPhone4_7:
                 return "iPhone 4.7 inch"
+            case .iPhone5_4:
+                return "iPhone 5.4 inch"
             case .iPhone5_5:
                 return "iPhone 5.5 inch"
             case .iPhone5_8:
                 return "iPhone 5.8 inch"
             case .iPhone6_1:
                 return "iPhone 6.1 inch"
+            case .iPhone6_3:
+                return "iPhone 6.3 inch"
             case .iPhone6_5:
                 return "iPhone 6.5 inch"
+            case .iPhone6_7:
+                return "iPhone 6.7 inch"
+            case .iPhone6_9:
+                return "iPhone 6.9 inch"
+            case .iPhone7_6:
+                return "iPhone 7.6 inch"
+            case .iPad8_3:
+                return "iPad 8.3 inch"
+            case .iPad8_5:
+                return "iPad 8.5 inch"
             case .iPad9_7:
                 return "iPad 9.7 inch"
+            case .iPad10_2:
+                return "iPad 10.2 inch"
             case .iPad10_5:
                 return "iPad 10.5 inch"
+            case .iPad10_9:
+                return "iPad 10.9 inch"
+            case .iPad11_0:
+                return "iPad 11.0 inch"
             case .iPad12_9:
                 return "iPad 12.9 inch"
+            case .iPad13_0:
+                return "iPad 13.0 inch"
             case .unknown:
                 return "unknown"
             }
