@@ -21,7 +21,7 @@
   },
   "social_media_url": "https://twitter.com/maxsteinapps",
   "platforms": {
-    "ios": "9.0"
+    "ios": "15.0"
   },
   "source_files": "ScreenType/Classes/**/*"
 }

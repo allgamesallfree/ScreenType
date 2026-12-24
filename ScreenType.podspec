@@ -28,7 +28,7 @@ Enables you to use UIScreen.current to get the ScreenType of the current device 
   s.source           = { :git => 'https://github.com/allgamesallfree/ScreenType.git', :tag => s.version.to_s }
   s.social_media_url = 'https://twitter.com/maxsteinapps'
 
-  s.ios.deployment_target = '9.0'
+  s.ios.deployment_target = '15.0'
 
   s.source_files = 'ScreenType/Classes/**/*'
   

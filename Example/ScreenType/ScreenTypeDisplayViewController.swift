@@ -48,8 +48,9 @@ class ScreenTypeDisplayViewController: UIViewController {
 
     private func addObjectiveCView() {
         let objectiveCViewController = ScreenTypeObjectiveCViewController()
-        addChildViewController(objectiveCViewController)
+        addChild(objectiveCViewController)
         view.addSubview(objectiveCViewController.view)
+        objectiveCViewController.didMove(toParent: self)
     }
 
     /// Gets the current iPhone/iPad screen type and displays it

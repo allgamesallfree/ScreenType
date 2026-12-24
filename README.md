@@ -14,11 +14,9 @@ To demo the example project, clone or download the repo, and open "*ScreenType.x
 
 ## Requirements
 
-Swift 4.0+
+iOS 15.0+ and a current version of Xcode
 
-Xcode 9.0+
-
-iOS 9.0+
+For older versions of iOS, use ScreenType 1.1.0, which supports iOS 9.0 and later.
 
 ## Installation
 
