@@ -1,10 +1,10 @@
 # ScreenType
 
-![ScreenType](/ScreenType.gif "ScreenType")
+![ScreenType](https://raw.githubusercontent.com/allgamesallfree/ScreenType/master/ScreenType.gif "ScreenType")
 
-[![Version](https://img.shields.io/cocoapods/v/ScreenType.svg?style=flat)](http://cocoapods.org/pods/ScreenType)
-[![License](https://img.shields.io/cocoapods/l/ScreenType.svg?style=flat)](http://cocoapods.org/pods/ScreenType)
-[![Platform](https://img.shields.io/cocoapods/p/ScreenType.svg?style=flat)](http://cocoapods.org/pods/ScreenType)
+[![Version](https://img.shields.io/cocoapods/v/ScreenType.svg?style=flat)](https://cocoapods.org/pods/ScreenType)
+[![License](https://img.shields.io/cocoapods/l/ScreenType.svg?style=flat)](https://cocoapods.org/pods/ScreenType)
+[![Platform](https://img.shields.io/cocoapods/p/ScreenType.svg?style=flat)](https://cocoapods.org/pods/ScreenType)
 
 Easily distinguish between iPhone models in Objective-C and Swift.
 
