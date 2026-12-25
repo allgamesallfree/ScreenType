@@ -124,7 +124,7 @@ if let window = view.window, window.screenType < .iPad8_3 {
 }
 ```
 
-When your app fills the screen, this is the same as the screen's own type, unless Display Zoom leaves less room. Check it again when the size changes, for example in `viewDidLayoutSubviews`. It works on iPad and on an open iPhone Duo, and in Objective-C it's `window.screenType`.
+When your app fills the screen, this is the same as the screen's own type, unless Display Zoom leaves less room. Check it again when the size changes, for example in `viewDidLayoutSubviews`. It works on iPad and on an open iPhone Duo, and in Objective-C it's `window.screenType`. It's also the one to use when an iPhone-only app runs on an iPad, where `UIScreen.current` can be the iPad's screen.
 
 ### iPhone Duo
 

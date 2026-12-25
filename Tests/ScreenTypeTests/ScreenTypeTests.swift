@@ -135,6 +135,14 @@ final class ScreenTypeTests: XCTestCase {
                                   scale: 2, isPhoneApp: true), .iPhone4_7)
     }
 
+    /// iOS 27 gives an iPhone app on an iPad the whole iPad screen and a narrower window
+    func testIPhoneAppOnIPadWithTheWholeScreen() {
+        XCTAssertEqual(screenType(points: CGSize(width: 834, height: 1210), pixels: CGSize(width: 1668, height: 2420),
+                                  scale: 2, isPhoneApp: true), .iPad11_0)
+        XCTAssertEqual(ScreenType.ofWindow(size: CGSize(width: 417, height: 1210), on: .iPad11_0), .iPhone6_5)
+        XCTAssertEqual(ScreenType.ofWindow(size: CGSize(width: 410, height: 1180), on: .iPad10_9), .iPhone6_3)
+    }
+
     func testUnknownScreens() {
         XCTAssertEqual(screenType(points: CGSize(width: 1000, height: 2000), pixels: CGSize(width: 3000, height: 6000),
                                   scale: 3, isPhoneApp: true), .unknown)

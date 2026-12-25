@@ -160,7 +160,7 @@ extension ScreenType {
         let longestSideInPixels = max(nativeSize.width, nativeSize.height)
 
         let match = knownScreens.first { $0.scale == scale && $0.pixels.contains(longestSideInPixels) }
-        // An iPhone app running on an iPad gets an iPhone sized screen, so go by its size in points
+        // Older versions of iOS give an iPhone app on an iPad an iPhone sized screen, so go by its size in points
         if let type = match?.type, !(isPhoneApp && type >= .iPad8_3) {
             return type
         }
