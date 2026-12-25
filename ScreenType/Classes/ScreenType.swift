@@ -32,7 +32,7 @@ import UIKit
 /// - iPad12_9: 12.9 inch iPad Pro, and 13 inch iPad Air
 /// - iPad13_0: 13 inch iPad Pro (M4, M5)
 /// - unknown: Couldn't determine device
-@objc public enum ScreenType: Int {
+@objc public enum ScreenType: Int, Sendable {
     /// 3.5 inch iPhone (4, 4S)
     case iPhone3_5
 
@@ -106,6 +106,86 @@ extension ScreenType: Comparable {
     }
 }
 
+extension ScreenType {
+    /// A screen Apple ships, measured in portrait
+    struct KnownScreen {
+        let type: ScreenType
+
+        /// Size in points, without Display Zoom
+        let width: CGFloat
+        let height: CGFloat
+        let scale: CGFloat
+
+        /// Longest side in pixels. A few screens have two, because simulators can report the size that is drawn
+        /// instead of the size of the panel
+        let pixels: [CGFloat]
+    }
+
+    static let knownScreens = [
+        KnownScreen(type: .iPhone3_5, width: 320, height: 480, scale: 2, pixels: [960]),
+        KnownScreen(type: .iPhone4_0, width: 320, height: 568, scale: 2, pixels: [1136]),
+        KnownScreen(type: .iPhone4_7, width: 375, height: 667, scale: 2, pixels: [1334]),
+        KnownScreen(type: .iPhone5_5, width: 414, height: 736, scale: 3, pixels: [1920, 2208]),
+        KnownScreen(type: .iPhone5_8, width: 375, height: 812, scale: 3, pixels: [2436]),
+        KnownScreen(type: .iPhone5_4, width: 375, height: 812, scale: 3, pixels: [2340]),
+        KnownScreen(type: .iPhone5_4, width: 466, height: 678, scale: 3, pixels: [2034]),
+        KnownScreen(type: .iPhone6_1, width: 414, height: 896, scale: 2, pixels: [1792]),
+        KnownScreen(type: .iPhone6_1, width: 390, height: 844, scale: 3, pixels: [2532]),
+        KnownScreen(type: .iPhone6_1, width: 393, height: 852, scale: 3, pixels: [2556]),
+        KnownScreen(type: .iPhone6_3, width: 402, height: 874, scale: 3, pixels: [2622]),
+        KnownScreen(type: .iPhone6_5, width: 414, height: 896, scale: 3, pixels: [2688]),
+        KnownScreen(type: .iPhone6_5, width: 420, height: 912, scale: 3, pixels: [2736]),
+        KnownScreen(type: .iPhone6_7, width: 428, height: 926, scale: 3, pixels: [2778]),
+        KnownScreen(type: .iPhone6_7, width: 430, height: 932, scale: 3, pixels: [2796]),
+        KnownScreen(type: .iPhone6_9, width: 440, height: 956, scale: 3, pixels: [2868]),
+        KnownScreen(type: .iPhone7_6, width: 669, height: 951, scale: 3, pixels: [2670, 2853]),
+        KnownScreen(type: .iPad8_3, width: 744, height: 1133, scale: 2, pixels: [2266]),
+        KnownScreen(type: .iPad8_5, width: 756, height: 1158, scale: 2, pixels: [2316]),
+        KnownScreen(type: .iPad9_7, width: 768, height: 1024, scale: 2, pixels: [2048]),
+        KnownScreen(type: .iPad10_2, width: 810, height: 1080, scale: 2, pixels: [2160]),
+        KnownScreen(type: .iPad10_5, width: 834, height: 1112, scale: 2, pixels: [2224]),
+        KnownScreen(type: .iPad10_9, width: 820, height: 1180, scale: 2, pixels: [2360]),
+        KnownScreen(type: .iPad11_0, width: 834, height: 1194, scale: 2, pixels: [2388]),
+        KnownScreen(type: .iPad11_0, width: 834, height: 1210, scale: 2, pixels: [2420]),
+        KnownScreen(type: .iPad12_9, width: 1024, height: 1366, scale: 2, pixels: [2732]),
+        KnownScreen(type: .iPad13_0, width: 1032, height: 1376, scale: 2, pixels: [2752])
+    ]
+
+    /// Finds the screen type of a whole screen
+    ///
+    /// Pixels come first because Display Zoom and More Space change the size in points, sometimes to the size of a
+    /// smaller device.
+    static func ofScreen(size: CGSize, nativeSize: CGSize, scale: CGFloat, isPhoneApp: Bool) -> ScreenType {
+        let longestSide = max(size.width, size.height)
+        let longestSideInPixels = max(nativeSize.width, nativeSize.height)
+
+        let match = knownScreens.first { $0.scale == scale && $0.pixels.contains(longestSideInPixels) }
+        // An iPhone app running on an iPad gets an iPhone sized screen, so go by its size in points
+        if let type = match?.type, !(isPhoneApp && type >= .iPad8_3) {
+            return type
+        }
+
+        let sameSize = knownScreens.filter { $0.height == longestSide }
+        return (sameSize.first { $0.scale == scale } ?? sameSize.first)?.type ?? .unknown
+    }
+
+    /// Finds the screen type a window has room for
+    static func ofWindow(size: CGSize, on screenType: ScreenType) -> ScreenType {
+        let shortestSide = min(size.width, size.height)
+        let longestSide = max(size.width, size.height)
+
+        let fillsScreen = knownScreens.contains {
+            $0.type == screenType && $0.width == shortestSide && $0.height == longestSide
+        }
+        if fillsScreen {
+            return screenType
+        }
+
+        let fitting = knownScreens.filter { $0.width <= shortestSide && $0.height <= longestSide }
+        return fitting.map { $0.type }.max() ?? .iPhone3_5
+    }
+}
+
 extension UIScreen {
     /// Gets the iPhone / iPad screen type for the currently running device
     ///
@@ -116,96 +196,24 @@ extension UIScreen {
     }
 
     /// Gets the iPhone / iPad screen type for this screen
+    ///
+    /// This is always the whole screen, even when your app only has part of it. Use `screenType` on your window for
+    /// Split View and other resizable windows.
     @objc public var screenType: ScreenType {
-        let type = screenTypeFromPoints
-        // Display Zoom and More Space change the size in points, so fall back to the size in pixels
-        return type == .unknown ? screenTypeFromPixels : type
+        return ScreenType.ofScreen(size: bounds.size,
+                                   nativeSize: nativeBounds.size,
+                                   scale: scale,
+                                   isPhoneApp: UIDevice.current.userInterfaceIdiom == .phone)
     }
+}
 
-    private var screenTypeFromPoints: ScreenType {
-        let screenLongestSide: CGFloat = max(bounds.width, bounds.height)
-        switch screenLongestSide {
-        case 480:
-            return .iPhone3_5
-        case 568:
-            return .iPhone4_0
-        case 667:
-            return .iPhone4_7
-        case 678:
-            return .iPhone5_4
-        case 736:
-            return .iPhone5_5
-        case 812:
-            // The 12 mini and 13 mini have the same size in points as the 5.8 inch iPhones
-            return max(nativeBounds.width, nativeBounds.height) == 2340 ? .iPhone5_4 : .iPhone5_8
-        case 844, 852:
-            return .iPhone6_1
-        case 874:
-            return .iPhone6_3
-        case 896:
-            return scale == 3 ? .iPhone6_5 : .iPhone6_1
-        case 912:
-            return .iPhone6_5
-        case 926, 932:
-            return .iPhone6_7
-        case 951:
-            return .iPhone7_6
-        case 956:
-            return .iPhone6_9
-        case 1024:
-            return .iPad9_7
-        case 1080:
-            return .iPad10_2
-        case 1112:
-            return .iPad10_5
-        case 1133:
-            return .iPad8_3
-        case 1158:
-            return .iPad8_5
-        case 1180:
-            return .iPad10_9
-        case 1194, 1210:
-            return .iPad11_0
-        case 1366:
-            return .iPad12_9
-        case 1376:
-            return .iPad13_0
-        default:
-            return .unknown
-        }
-    }
-
-    /// Only needs the devices whose size in points can change to one that isn't listed above
-    private var screenTypeFromPixels: ScreenType {
-        switch max(nativeBounds.width, nativeBounds.height) {
-        case 2340:
-            return .iPhone5_4
-        case 2436:
-            return .iPhone5_8
-        case 1792, 2532, 2556:
-            return .iPhone6_1
-        case 2622:
-            return .iPhone6_3
-        case 2688, 2736:
-            return .iPhone6_5
-        case 2778, 2796:
-            return .iPhone6_7
-        case 2868:
-            return .iPhone6_9
-        case 2266:
-            return .iPad8_3
-        case 2316:
-            return .iPad8_5
-        case 2360:
-            return .iPad10_9
-        case 2388, 2420:
-            return .iPad11_0
-        case 2732:
-            return .iPad12_9
-        case 2752:
-            return .iPad13_0
-        default:
-            return .unknown
-        }
+extension UIWindow {
+    /// Gets the largest iPhone / iPad screen type that fits inside this window
+    ///
+    /// Use this in Split View, Slide Over and resizable windows, where your app only has part of the screen. When the
+    /// window fills the screen this is the same as the screen's type, unless Display Zoom leaves less room. A window
+    /// smaller than every screen gives `iPhone3_5`.
+    @objc public var screenType: ScreenType {
+        return ScreenType.ofWindow(size: bounds.size, on: windowScene?.screen.screenType ?? .unknown)
     }
 }

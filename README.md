@@ -54,6 +54,13 @@ If your project still uses CocoaPods, you can get the latest version from this r
 pod 'ScreenType', :git => 'https://github.com/allgamesallfree/ScreenType.git', :tag => '2.0.0'
 ```
 
+### Updating from 1.1.0
+
+- ScreenType now needs iOS 15 or later.
+- There are new screen types, so a `switch` that lists every one needs the new cases. The numbers behind the types changed too, so don't compare them with ones you saved.
+- iPhone 12 mini and 13 mini are now `iPhone5_4` instead of `iPhone5_8`.
+- Devices using Display Zoom now give their real type instead of a smaller device's.
+
 ### Manual Installation
 
 Install ScreenType manually by importing [ScreenType.swift](https://github.com/allgamesallfree/ScreenType/blob/master/ScreenType/Classes/ScreenType.swift) into your project
@@ -105,6 +112,19 @@ if ([UIScreen current] > ScreenTypeIPhone4_0) {
     NSLog(@"Screen is larger than an iPhone 5/S/C");
 }
 ```
+
+### Split View and resizable windows
+
+`UIScreen.current` always describes the whole screen, even when your app only has part of it. Ask your window instead to get the largest iPhone or iPad screen that fits inside it:
+
+```Swift
+// A third of an iPad Pro 11 inch has room for an iPhone X screen
+if let window = view.window, window.screenType < .iPad8_3 {
+    print("There's only room for an iPhone layout")
+}
+```
+
+When your app fills the screen, this is the same as the screen's own type, unless Display Zoom leaves less room. Check it again when the size changes, for example in `viewDidLayoutSubviews`. It works on iPad and on an open iPhone Duo, and in Objective-C it's `window.screenType`.
 
 ### iPhone Duo
 

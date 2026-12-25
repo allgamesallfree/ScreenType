@@ -29,6 +29,7 @@ Enables you to use UIScreen.current to get the ScreenType of the current device 
   s.social_media_url = 'https://twitter.com/maxsteinapps'
 
   s.ios.deployment_target = '15.0'
+  s.swift_versions = ['5.0']
 
   s.source_files = 'ScreenType/Classes/**/*'
   

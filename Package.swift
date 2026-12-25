@@ -11,6 +11,7 @@ let package = Package(
         .library(name: "ScreenType", targets: ["ScreenType"])
     ],
     targets: [
-        .target(name: "ScreenType", path: "ScreenType/Classes")
+        .target(name: "ScreenType", path: "ScreenType/Classes"),
+        .testTarget(name: "ScreenTypeTests", dependencies: ["ScreenType"])
     ]
 )
