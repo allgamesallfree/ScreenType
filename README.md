@@ -2,7 +2,7 @@
 
 ![ScreenType](https://raw.githubusercontent.com/allgamesallfree/ScreenType/master/ScreenType.gif "ScreenType")
 
-[![Version](https://img.shields.io/cocoapods/v/ScreenType.svg?style=flat)](https://cocoapods.org/pods/ScreenType)
+[![Version](https://img.shields.io/github/v/tag/allgamesallfree/ScreenType.svg?style=flat&label=version)](https://github.com/allgamesallfree/ScreenType/tags)
 [![License](https://img.shields.io/cocoapods/l/ScreenType.svg?style=flat)](https://cocoapods.org/pods/ScreenType)
 [![Platform](https://img.shields.io/cocoapods/p/ScreenType.svg?style=flat)](https://cocoapods.org/pods/ScreenType)
 
@@ -22,17 +22,36 @@ For older versions of iOS, use ScreenType 1.1.0, which supports iOS 9.0 and late
 
 ## Installation
 
-ScreenType is available through [CocoaPods](https://cocoapods.org/pods/ScreenType). To install
-it, simply add the following line to your Podfile:
+### Swift Package Manager
+
+In Xcode, choose **File > Add Package Dependencies…**, paste this address into the search field, and add the **ScreenType** library to your app:
+
+```
+https://github.com/allgamesallfree/ScreenType
+```
+
+Or add it to your `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/allgamesallfree/ScreenType", from: "2.0.0")
+]
+```
+
+Then add `"ScreenType"` to your target's dependencies.
+
+### CocoaPods
+
+CocoaPods stopped accepting new versions in December 2026. This line still works, but it installs 1.1.0, which supports devices up to the iPhone XS Max and iPhone XR and won't be updated:
 
 ```ruby
 pod 'ScreenType'
 ```
 
-CocoaPods no longer accepts new versions, so that line installs 1.1.0, which supports devices up to the iPhone XS Max and iPhone XR. For the latest devices, install from this repository instead:
+If your project still uses CocoaPods, you can get the latest version from this repository instead:
 
 ```ruby
-pod 'ScreenType', :git => 'https://github.com/allgamesallfree/ScreenType.git'
+pod 'ScreenType', :git => 'https://github.com/allgamesallfree/ScreenType.git', :tag => '2.0.0'
 ```
 
 ### Manual Installation
@@ -43,7 +62,7 @@ Install ScreenType manually by importing [ScreenType.swift](https://github.com/a
 
 ### Swift
 
-If you're using Cocoapods add: `import ScreenType` prior to using ScreenType in your file.
+If you installed ScreenType with Swift Package Manager or CocoaPods, add `import ScreenType` to the top of your file.
 
 ```Swift
 // Check for a specific model
@@ -73,7 +92,7 @@ if UIScreen.current >= .iPad10_5 && UIScreen.current != .unknown {
 
 You'll need a [bridging header](https://www.hackingwithswift.com/example-code/language/how-to-create-an-objective-c-bridging-header-to-use-code-in-swift) in order to use ScreenType in Objective-C. 
 
-If you're using Cocoapods add `@import ScreenType;` to the top of your file as well.
+If you installed ScreenType with Swift Package Manager or CocoaPods, add `@import ScreenType;` to the top of your file as well.
 
 ```Objective-C
 // Check for a specific model
