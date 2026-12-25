@@ -8,6 +8,8 @@
 
 Easily distinguish between iPhone models in Objective-C and Swift.
 
+Read the article: [Easily distinguish between iPhone models](https://blog.maxste.in/p/easily-distinguish-between-iphone)
+
 ## Example
 
 To demo the example project, clone or download the repo, and open "*ScreenType.xcworkspace*" from the "*Example*" directory.
