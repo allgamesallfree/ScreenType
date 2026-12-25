@@ -8,6 +8,7 @@
 
 #import "ScreenTypeObjectiveCViewController.h"
 #import "ScreenType-Swift.h"
+#import <os/log.h>
 
 @interface ScreenTypeObjectiveCViewController ()
 
@@ -19,12 +20,12 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view.
 
-    if ([UIScreen current] == ScreenTypeIPhone5_8) {
-        NSLog(@"Screen Type is iPhone 5.8 inch");
+    if ([UIScreen current] == ScreenTypeIPhone6_3) {
+        os_log_info(OS_LOG_DEFAULT, "Screen type is iPhone 6.3 inch");
     }
 
-    if ([UIScreen current] > ScreenTypeIPhone4_0) {
-        NSLog(@"Screen is larger than an iPhone 4.0 inch");
+    if ([UIScreen current] > ScreenTypeIPhone6_1) {
+        os_log_info(OS_LOG_DEFAULT, "Screen is larger than an iPhone 6.1 inch");
     }
 }
 

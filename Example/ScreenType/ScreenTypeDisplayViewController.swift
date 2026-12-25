@@ -7,11 +7,14 @@
 //
 
 import UIKit
+import os
 import ScreenType
 
 class ScreenTypeDisplayViewController: UIViewController {
 
     @IBOutlet weak var screenTypeLabel: UILabel!
+
+    private let logger = Logger(subsystem: "com.maxstein.ScreenType-Example", category: "Screen")
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -19,31 +22,25 @@ class ScreenTypeDisplayViewController: UIViewController {
         displayScreenType()
         addObjectiveCView()
 
-        if UIScreen.current == .iPhone5_8 {
-            print("Screen type is iPhone 5.8 inch")
+        if UIScreen.current == .iPhone6_3 {
+            logger.info("Screen type is iPhone 6.3 inch")
         }
 
-        if UIScreen.current == .iPhone4_7 || UIScreen.current == .iPhone5_5 {
-            print("Screen type is either iPhone 4.7 inch or 5.5 inch")
+        if UIScreen.current == .iPhone6_3 || UIScreen.current == .iPhone6_9 {
+            logger.info("Screen type is either iPhone 6.3 inch or 6.9 inch")
         }
 
-        if UIScreen.current < .iPhone4_7 {
-            print("Screen is smaller than an iPhone 4.7 inch")
+        if UIScreen.current < .iPhone6_3 {
+            logger.info("Screen is smaller than an iPhone 6.3 inch")
         }
 
-        if UIScreen.current >= .iPad10_5 {
-            print("Screen type is iPad 10.5 or larger")
+        if UIScreen.current >= .iPad11_0 && UIScreen.current != .unknown {
+            logger.info("Screen type is iPad 11.0 inch or larger")
         }
 
-        let isIPhone4Or5 = UIScreen.current == .iPhone3_5 || UIScreen.current == .iPhone4_0
-        let isIPhone4Or5Description = isIPhone4Or5 ? "Screen type is either iPhone 4 or 5/C/S" : "Screen type is not iPhone 4 or 5/C/S"
-        print(isIPhone4Or5Description)
-
-        let isIPhone6OrLater = UIScreen.current >= .iPhone4_7 && UIScreen.current < .iPad9_7
-        if isIPhone6OrLater {
-            print("Screen type is iPhone 6 or later")
+        if UIScreen.current < .iPad8_3 {
+            logger.info("Screen type is an iPhone")
         }
-
     }
 
     private func addObjectiveCView() {

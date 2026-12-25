@@ -69,47 +69,51 @@ Install ScreenType manually by importing [ScreenType.swift](https://github.com/a
 
 ### Swift
 
-If you installed ScreenType with Swift Package Manager or CocoaPods, add `import ScreenType` to the top of your file.
+If you installed ScreenType with Swift Package Manager or CocoaPods, add `import ScreenType` to the top of your file. The examples use Apple's `Logger`, which needs `import os`.
 
 ```Swift
-// Check for a specific model
-if UIScreen.current == .iPhone5_8 {
-    print("Screen type is iPhone X, XS or 11 Pro")
+import os
+import ScreenType
+
+let logger = Logger(subsystem: "com.example.MyApp", category: "Screen")
+
+// Check for a specific screen
+if UIScreen.current == .iPhone6_3 {
+    logger.info("Screen type is iPhone 16 Pro, 17, 17 Pro or 18 Pro")
 }
 
-// Check for multiple models
-if UIScreen.current == .iPhone4_7 || UIScreen.current == .iPhone5_5 {
-    print("Screen type is either iPhone 6/7/8 or 6/7/8 Plus")
+// Check for multiple screens
+if UIScreen.current == .iPhone6_3 || UIScreen.current == .iPhone6_9 {
+    logger.info("Screen is the size of an iPhone 18 Pro or 18 Pro Max")
 }
 
 // Find all models smaller than a certain screen size
-if UIScreen.current < .iPhone4_7 {
-    print("Screen is smaller than an iPhone 6/7/8")
+if UIScreen.current < .iPhone6_3 {
+    logger.info("Screen is smaller than an iPhone 18 Pro")
 }
 
 // Find all models larger than or equal to a certain screen size
 // (.unknown compares as larger than every known screen)
-if UIScreen.current >= .iPad10_5 && UIScreen.current != .unknown {
-    print("Screen type is iPad 10.5 or larger")
+if UIScreen.current >= .iPad11_0 && UIScreen.current != .unknown {
+    logger.info("Screen type is iPad Pro 11 inch or larger")
 }
-
 ```
 
 ### Objective-C
 
 You'll need a [bridging header](https://www.hackingwithswift.com/example-code/language/how-to-create-an-objective-c-bridging-header-to-use-code-in-swift) in order to use ScreenType in Objective-C. 
 
-If you installed ScreenType with Swift Package Manager or CocoaPods, add `@import ScreenType;` to the top of your file as well.
+If you installed ScreenType with Swift Package Manager or CocoaPods, add `@import ScreenType;` to the top of your file as well. `os_log` needs `#import <os/log.h>`.
 
 ```Objective-C
-// Check for a specific model
-if ([UIScreen current] == ScreenTypeIPhone5_8) {
-    NSLog(@"Screen Type is iPhone X, XS or 11 Pro");
+// Check for a specific screen
+if ([UIScreen current] == ScreenTypeIPhone6_3) {
+    os_log_info(OS_LOG_DEFAULT, "Screen type is iPhone 16 Pro, 17, 17 Pro or 18 Pro");
 }
 
 // Find all models larger than a certain screen size
-if ([UIScreen current] > ScreenTypeIPhone4_0) {
-    NSLog(@"Screen is larger than an iPhone 5/S/C");
+if ([UIScreen current] > ScreenTypeIPhone6_1) {
+    os_log_info(OS_LOG_DEFAULT, "Screen is larger than an iPhone 17e");
 }
 ```
 
@@ -118,9 +122,9 @@ if ([UIScreen current] > ScreenTypeIPhone4_0) {
 `UIScreen.current` always describes the whole screen, even when your app only has part of it. Ask your window instead to get the largest iPhone or iPad screen that fits inside it:
 
 ```Swift
-// A third of an iPad Pro 11 inch has room for an iPhone X screen
+// A third of an iPad Pro 11 inch only has room for an iPhone screen
 if let window = view.window, window.screenType < .iPad8_3 {
-    print("There's only room for an iPhone layout")
+    logger.info("There's only room for an iPhone layout")
 }
 ```
 
@@ -132,7 +136,7 @@ iPhone Duo has two displays, and `UIScreen.current` keeps describing the outer o
 
 ```Swift
 if view.window?.windowScene?.screen.screenType == .iPhone7_6 {
-    print("iPhone Duo is open")
+    logger.info("iPhone Duo is open")
 }
 ```
 
